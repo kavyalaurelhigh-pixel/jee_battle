@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{# emoji for each item name; unknown names get a trophy #}
+{% set icons = {'Cricket Bat':'🏏','Stumps Set':'🏏','Cricket Ball':'🔴','Basketball':'🏀','Football':'⚽','Carrom Board':'🎯','Chess Set':'♟️'} %}
+<h2>Equipment availability</h2>
+<div class="grid">
+{% for i in items %}
+  <div class="card item">
+    <div class="icon">{{ icons.get(i.name, '🏆') }}</div>
+    <h3>{{ i.name }}</h3>
+    <span class="badge {{ 'ok' if i.available > 0 else 'no' }}">{{ 'Available' if i.available > 0 else 'All issued' }}</span>
+    <p class="big">{{ i.available }} / {{ i.total }}</p>
+    <div class="track"><div class="fill {{ 'ok' if i.available > 0 else 'no' }}" style="width: {{ i.available / i.total * 100 }}%"></div></div>
+    {% if i.available == 0 %}<p class="muted">Back by {{ i.back_by }}</p>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}
